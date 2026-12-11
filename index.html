@@ -16,8 +16,20 @@
 <section class="section" id="library"><div class="wrap center"><h2>Explore health topics</h2><input id="topicSearch" placeholder="Search a health topic…" style="padding:12px;width:min(480px,100%);border:1px solid var(--line);border-radius:10px"><div class="topics" id="topics" style="margin-top:18px"></div></div></section>
 <footer class="footer" id="contact"><div class="wrap"><h2>VITALYN</h2><p>By Vitanova Technologies. Making healthcare accessible, convenient and affordable.</p><h3>Support & feedback</h3><button data-act="feedback">Send feedback</button><p>Service email: To be configured by Vitanova Technologies.</p><small>Demo website. Not for emergency use.</small></div></footer>
 <div class="modal" id="modal"><div class="box"><div class="head"><h2 id="modalTitle">VITALYN</h2><button class="ghost" data-act="close">✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
+  'use strict';
+
+const SUPABASE_URL = 'https://gooqcbsjddfoxgbmincl.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_DNNALKbvMLSifI7ZwpktPA_5Bbc-6IF';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const $=s=>document.querySelector(s);
 const $=s=>document.querySelector(s),common=['Fever','Headache','Cough','Sore throat','Runny nose','Body ache','Fatigue','Nausea','Vomiting','Diarrhoea','Abdominal pain','Back pain','Joint pain','Rash','Itchy skin','Dizziness','Breathlessness','Chest discomfort','Burning urination','Eye irritation'];
 const library=('Acute fever|Anaemia|Typhoid fever|Malaria|Dengue|Chikungunya|Tuberculosis|Epilepsy|Urinary tract infection|Anaphylaxis|Hypertension|Heart failure|Migraine|Stroke|Meningitis|Diabetes mellitus|Dyspepsia|Peptic ulcer disease|Gastroenteritis|Acid reflux|Constipation|Influenza|Cholera|Allergic rhinitis|Common cold|Tonsillitis|Conjunctivitis|Cataract|Scabies|Ringworm|Eczema|Psoriasis|Sprains|Osteoarthritis|Rheumatoid arthritis|Appendicitis|Hernia|Gallstones|Kidney stones').split('|');
 const rules=[['Common cold',['cough','sore throat','runny nose']],['Influenza-like illness',['fever','cough','body ache','fatigue']],['Acute fever',['fever','headache']],['Dengue — testing required',['fever','headache','body ache','rash']],['Malaria — testing required',['fever','chills','sweating']],['Migraine',['headache','nausea']],['Gastroenteritis',['diarrhoea','vomiting','abdominal pain']],['Urinary tract infection',['burning urination','frequent urination']],['Allergic rhinitis',['sneezing','runny nose']],['Tonsillitis',['sore throat','fever']],['Dermatitis',['itchy skin','rash']],['Sprain / strain',['joint pain','swelling']]];
@@ -26,12 +38,71 @@ function toast(s){const t=$('#toast');t.textContent=s;t.style.display='block';cl
 function open(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modal').classList.add('open')}
 function close(){ $('#modal').classList.remove('open') }
 function form(kind){let title={login:'Log in',question:'Your enquiry',feedback:'Send feedback',reports:'Tests & medical reports',appointment:'Request a consultation'}[kind],html='';
-if(kind==='login')html='<p class="muted">Demo sign-in only. No real account is created.</p><div class="field"><label>Email or mobile</label><input placeholder="Email or mobile"></div><div class="field"><label>Password</label><input type="password" placeholder="Demo only"></div><button data-act="demo">Continue</button>';
+if(kind==='login')html=`
+<p class="muted">Sign in to your VITALYN demo account or create a customer account.</p>
+<div class="field">
+<label>Email</label>
+<input id="authEmail" type="email" placeholder="Enter your email">
+</div>
+<div class="field">
+<label>Password</label>
+<input id="authPassword" type="password" placeholder="Enter password">
+</div>
+<div class="field">
+<label>Full name (for new accounts)</label>
+<input id="authName" placeholder="Your full name">
+</div>
+<button data-act="auth-signin">Log in</button>
+<button class="alt" data-act="auth-signup">Create customer account</button>
+`;
 if(kind==='question'||kind==='feedback')html='<p class="muted">Demo form only. Do not enter private medical information.</p><div class="field"><label>Name</label><input placeholder="Your name"></div><div class="field"><label>Email</label><input type="email" placeholder="Email address"></div><div class="field"><label>Message</label><textarea placeholder="How can we help?"></textarea></div><button data-act="demo">Submit</button>';
 if(kind==='reports')html='<p>Select a report for local preview only. It is not uploaded.</p><div class="field"><label>Report file</label><input id="reportFile" type="file" accept=".pdf,image/*"></div><button data-act="preview">Preview selected file</button>';
 if(kind==='appointment')html='<p class="muted">No doctor is connected and no appointment is confirmed.</p><div class="field"><label>Name</label><input placeholder="Full name"></div><div class="field"><label>Phone</label><input placeholder="Contact number"></div><div class="field"><label>Preferred date</label><input type="date"></div><div class="field"><label>Consultation type</label><select><option>Text chat</option><option>Voice call</option><option>Video call</option><option>In-person</option></select></div><button data-act="demo">Review request</button>';
 open(title,html)}
-function start(){chosen=[];description='';duration='Today';step(1)}
+async function handleAuth(mode) {
+  const email = $('#authEmail').value.trim();
+  const password = $('#authPassword').value;
+  const fullName = $('#authName').value.trim();
+
+  if (!email || !password) {
+    toast('Please enter your email and password.');
+    return;
+  }
+
+  if (mode === 'signup' && !fullName) {
+    toast('Please enter your full name.');
+    return;
+  }
+
+  let result;
+
+  if (mode === 'signup') {
+    result = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: fullName }
+      }
+    });
+  } else {
+    result = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+  }
+
+  if (result.error) {
+    toast(result.error.message);
+    return;
+  }
+
+  toast(mode === 'signup'
+    ? 'Account created! Check your email if confirmation is required.'
+    : 'Login successful!');
+
+  close();
+}
+  function start(){chosen=[];description='';duration='Today';step(1)}
 function step(n){let h='<div class="progress"><i style="width:'+n*33.33+'%"></i></div>';
 if(n===1)h+='<p>Type symptoms in the language you are comfortable with, or choose quick suggestions.</p><div class="field"><label>Your symptoms</label><textarea id="description" placeholder="Describe how you feel…">'+esc(description)+'</textarea></div><div class="chips">'+common.map(s=>'<button class="chip '+(chosen.includes(s)?'on':'')+'" data-sym="'+s+'">'+s+'</button>').join('')+'</div><button data-act="next">Continue →</button>';
 if(n===2)h+='<p>How long have you been affected?</p><div class="chips">'+['Today','1–3 days','4–7 days','1–2 weeks','More than 2 weeks','Comes and goes'].map(s=>'<button class="chip '+(duration===s?'on':'')+'" data-duration="'+s+'">'+s+'</button>').join('')+'</div><div class="field"><label>Optional photo, video or medical report</label><input type="file" multiple accept="image/*,video/*,.pdf"></div><p class="muted">Files stay in this browser preview; they are not sent anywhere.</p><button class="ghost" data-act="back">Back</button> <button data-act="results">Review matches →</button>';
@@ -43,6 +114,15 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-act],[data-s
 if(b.dataset.sym){let s=b.dataset.sym;chosen=chosen.includes(s)?chosen.filter(x=>x!==s):[...chosen,s];step(1);return}
 if(b.dataset.duration){duration=b.dataset.duration;step(2);return}
 let a=b.dataset.act;
+                                      if (a === 'auth-signin') {
+  handleAuth('signin');
+  return;
+}
+
+if (a === 'auth-signup') {
+  handleAuth('signup');
+  return;
+}
 if(['login','question','feedback','reports','appointment'].includes(a))form(a);
 else if(a==='check')start();
 else if(a==='close')close();
