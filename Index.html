@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VITALYN | Healthcare made easier</title>
+<style>
+:root{--teal:#079e9b;--ink:#123241;--muted:#657b85;--pale:#e9f8f6;--line:#e4edef;--soft:#f6fafb}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-weight:700;background:var(--teal);color:white}.alt{background:var(--pale);color:#087e7c}.ghost{background:white;color:var(--ink);border:1px solid var(--line)}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}.top{padding:16px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fffF;z-index:4}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:25px;font-weight:900}.logo span,.teal{color:var(--teal)}nav{display:flex;gap:18px;font-size:14px}.hero{padding:55px 0;background:linear-gradient(120deg,#effbf9,#fff)}.heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.08;margin:15px 0}.hero img{width:100%;height:360px;object-fit:cover;border-radius:24px}.lead,.muted,.sub{color:var(--muted)}.section{padding:60px 0}.soft{background:var(--soft)}.center{text-align:center}.sub{max-width:650px;margin:10px auto 28px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{padding:20px;border:1px solid var(--line);border-radius:18px;background:white}.card p{color:var(--muted);font-size:14px}.ico{font-size:26px;background:var(--pale);border-radius:13px;width:48px;height:48px;display:grid;place-items:center}.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:800px;margin:25px auto}.price{font-size:32px;font-weight:900}.modal{display:none;position:fixed;inset:0;background:#102d3bcc;z-index:10;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}.box{background:white;border-radius:18px;padding:22px;width:min(680px,100%);max-height:90vh;overflow:auto}.head{display:flex;justify-content:space-between;align-items:center}.field{margin:13px 0}.field label{display:block;font-weight:700;font-size:13px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px}.field textarea{min-height:90px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{background:#fff;color:var(--ink);border:1px solid var(--line);padding:8px 12px}.chip.on{background:var(--pale);border-color:var(--teal)}.result,.notice{padding:14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin:12px 0}.notice{font-size:13px}.progress{height:7px;background:#e8eff0;border-radius:9px;margin:15px 0}.progress i{display:block;height:100%;background:var(--teal)}.footer{background:#0d2b3a;color:white;padding:35px 0}.footer p{color:#b6c8ce}.topics{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.topics span{background:var(--pale);padding:6px 10px;border-radius:20px;font-size:12px}.toast{display:none;position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:20}
+@media(max-width:760px){.heroGrid{grid-template-columns:1fr}.hero img{height:270px}nav{display:none}.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid,.plans{grid-template-columns:1fr}.section{padding:42px 0}.hero{padding:38px 0}}
+</style></head><body>
+<header class="top"><div class="wrap nav"><a class="logo" href="#">✚ Vita<span>lyn</span></a><nav><a href="#services">Services</a><a href="#plans">Plans</a><a href="#library">Health library</a><a href="#contact">Contact</a></nav><div id="accountArea"><button class="ghost" data-act="login">Log in</button> <button data-act="check">Start check</button></div></div></header>
+<section class="hero"><div class="wrap heroGrid"><div><small class="teal">YOUR DIGITAL HEALTHCARE COMPANION</small><h1>Healthcare guidance,<br><span class="teal">made easier.</span></h1><p class="lead">Understand your symptoms, explore trusted health information and find a convenient way to connect with healthcare professionals.</p><p><button data-act="check">Start a symptom check →</button> <button class="alt" data-act="appointment">Book an appointment</button></p></div><img src="family-doctor.webp" alt="Family with a doctor"></div></section>
+<section class="section"><div class="wrap center"><h2>How can we help you today?</h2><p class="sub">Choose a service to get started.</p><div class="grid">
+<div class="card"><div class="ico">🩺</div><h3>Symptom check</h3><p>Describe how you feel and review general guidance.</p><button data-act="check">Start now</button></div>
+<div class="card"><div class="ico">💬</div><h3>Ask a question</h3><p>Send a general health enquiry.</p><button class="alt" data-act="question">Ask a question</button></div>
+<div class="card"><div class="ico">🧪</div><h3>Tests & reports</h3><p>Select a report for a local preview.</p><button class="alt" data-act="reports">View options</button></div>
+<div class="card"><div class="ico">👨‍⚕️</div><h3>Talk to a doctor</h3><p>Request a consultation.</p><button class="alt" data-act="appointment">Connect</button></div></div></div></section>
+<section class="section soft"><div class="wrap center"><h2>How it works</h2><p class="sub">Describe symptoms → Share duration → Add optional files → Review educational matches → Connect with a clinician.</p><div class="notice"><b>Important:</b> VITALYN is a healthcare guidance concept, not a diagnostic service. Symptom matching is a limited educational demonstration, not a diagnosis or probability. Seek urgent medical help for urgent symptoms.</div></div></section>
+<section class="section" id="services"><div class="wrap center"><h2>One connected healthcare experience</h2><div class="grid"><div class="card"><div class="ico">📘</div><h3>General guidance</h3><p>Plain-language health information.</p></div><div class="card"><div class="ico">📱</div><h3>Online consultation</h3><p>Proposed text, voice or video options.</p></div><div class="card"><div class="ico">🏥</div><h3>In-person care</h3><p>Guidance to seek appropriate care.</p></div></div></div></section>
+<section class="section soft" id="plans"><div class="wrap center"><h2>Proposed plans</h2><p class="sub">Plan details from the startup presentation; not active purchases.</p><div class="plans"><div class="card"><h3>Free access</h3><div class="price">₹0</div><p>Educational assessment, basic health information and 3 free consultation attempts for eligible users.</p></div><div class="card"><h3>Annual subscription</h3><div class="price">₹8,499 / year</div><p>Proposed eligible online consultations, partner discounts and benefits.</p></div></div></div></section>
+<section class="section" id="library"><div class="wrap center"><h2>Explore health topics</h2><input id="topicSearch" placeholder="Search a health topic…" style="padding:12px;width:min(480px,100%);border:1px solid var(--line);border-radius:10px"><div class="topics" id="topics" style="margin-top:18px"></div></div></section>
+<footer class="footer" id="contact"><div class="wrap"><h2>VITALYN</h2><p>By Vitanova Technologies. Making healthcare accessible, convenient and affordable.</p><h3>Support & feedback</h3><button data-act="feedback">Send feedback</button><p>Service email: To be configured by Vitanova Technologies.</p><small>Demo website. Not for emergency use.</small></div></footer>
+<div class="modal" id="modal"><div class="box"><div class="head"><h2 id="modalTitle">VITALYN</h2><button class="ghost" data-act="close">✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+'use strict';
+const SUPABASE_URL = 'https://gooqcbsjddfoxgbmincl.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_DNNALKbvMLSifI7ZwpktPA_5Bbc-6IF';
+const supabaseReady = SUPABASE_URL.startsWith('https://') &&
+  !SUPABASE_URL.includes('PASTE_') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+const db = supabaseReady && window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+const $=s=>document.querySelector(s), common=['Fever','Headache','Cough','Sore throat','Runny nose','Body ache','Fatigue','Nausea','Vomiting','Diarrhoea','Abdominal pain','Back pain','Joint pain','Rash','Itchy skin','Dizziness','Breathlessness','Chest discomfort','Burning urination','Eye irritation'];
+const library=('Acute fever|Anaemia|Typhoid fever|Malaria|Dengue|Chikungunya|Tuberculosis|Epilepsy|Urinary tract infection|Anaphylaxis|Hypertension|Heart failure|Migraine|Stroke|Meningitis|Diabetes mellitus|Dyspepsia|Peptic ulcer disease|Gastroenteritis|Acid reflux|Constipation|Influenza|Cholera|Allergic rhinitis|Common cold|Tonsillitis|Conjunctivitis|Cataract|Scabies|Ringworm|Eczema|Psoriasis|Sprains|Osteoarthritis|Rheumatoid arthritis|Appendicitis|Hernia|Gallstones|Kidney stones').split('|');
+const rules=[['Common cold',['cough','sore throat','runny nose']],['Influenza-like illness',['fever','cough','body ache','fatigue']],['Acute fever',['fever','headache']],['Dengue — testing required',['fever','headache','body ache','rash']],['Malaria — testing required',['fever','chills','sweating']],['Migraine',['headache','nausea']],['Gastroenteritis',['diarrhoea','vomiting','abdominal pain']],['Urinary tract infection',['burning urination','frequent urination']],['Allergic rhinitis',['sneezing','runny nose']],['Tonsillitis',['sore throat','fever']],['Dermatitis',['itchy skin','rash']],['Sprain / strain',['joint pain','swelling']]];
+let chosen=[],description='',duration='Today',currentUser=null,currentProfile=null,currentAppointment=null;
+function toast(s){const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',3000)}
+function open(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modal').classList.add('open')}
+function close(){$('#modal').classList.remove('open')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function requireBackend(){if(!db){toast('Add your Supabase Project URL and Publishable key in index.html first.');return false}return true}
+function authForm(mode='login'){
+ const signup=mode==='signup';
+ open(signup?'Create customer account':'Log in',`<p class="muted">VITALYN school-project demo. Use fictional details only; do not enter real health information.</p>
+ ${signup?'<div class="field"><label>Full name</label><input id="authName" autocomplete="name" placeholder="Demo Customer"></div>':''}
+ <div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+ <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="${signup?'new-password':'current-password'}" placeholder="Password"></div>
+ <button data-act="${signup?'signup':'signin'}">${signup?'Create account':'Log in'}</button>
+ <p>${signup?'Already registered?':'New customer?'} <button class="ghost" data-act="${signup?'showlogin':'showsignup'}">${signup?'Log in':'Create customer account'}</button></p>
+ <p class="muted">Doctor and owner accounts are created separately for the demonstration. Do not select or assign your own role.</p>`);
+}
+async function authSubmit(signup){
+ if(!requireBackend())return;
+ const email=$('#authEmail')?.value.trim(),password=$('#authPassword')?.value,name=$('#authName')?.value.trim();
+ if(!email||!password||(signup&&!name)){toast('Please complete all fields.');return}
+ try{
+  const result=signup?await db.auth.signUp({email,password,options:{data:{full_name:name}}}):await db.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(signup&&!result.data.session){open('Check your email','<p>Supabase may require email confirmation. Confirm the demo account, then return and log in.</p>');return}
+  await loadSession();close();toast(signup?'Customer account created.':'Logged in.');
+ }catch(e){toast(e.message||'Authentication failed.')}
+}
+async function loadSession(){
+ if(!db)return;
+ const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+ if(!currentUser){currentProfile=null;return}
+ const {data,error}=await db.from('profiles').select('id,full_name,role').eq('id',currentUser.id).single();
+ if(error)throw error;currentProfile=data;
+ renderAccount();
+}
+function renderAccount(){
+ const slot=$('#accountArea');if(!slot)return;
+ if(!currentUser){slot.innerHTML='<button class="ghost" data-act="login">Log in</button> <button data-act="check">Start check</button>';return}
+ slot.innerHTML=`<button class="ghost" data-act="dashboard">${esc(currentProfile?.full_name||'Account')} · ${esc(currentProfile?.role||'customer')}</button> <button class="alt" data-act="logout">Log out</button>`;
+}
+function dashboard(){
+ if(!currentUser||!currentProfile){authForm();return}
+ if(currentProfile.role==='owner')ownerDashboard();
+ else if(currentProfile.role==='doctor')doctorDashboard();
+ else customerDashboard();
+}
+function dashboardShell(title,body){open(title,`<p class="muted">Signed in as ${esc(currentProfile.full_name||currentUser.email)} · ${esc(currentProfile.role)} account</p>${body}<p class="notice">Demonstration environment only. Use fictional data; this is not a real medical service.</p>`)}
+async function customerDashboard(){
+ try{
+ const {data,error}=await db.from('appointments').select('*').eq('patient_id',currentUser.id).order('created_at',{ascending:false});if(error)throw error;
+ let body='<button data-act="newappointment">+ Request demo consultation</button>';
+ body+='<h3>Your requests</h3>'+((data||[]).map(a=>`<div class="result"><b>Request ${esc(a.id.slice(0,8))}</b><p>Status: ${esc(a.status)} · ${esc(a.created_at)}</p><button class="alt" data-openappt="${esc(a.id)}">Open messages</button></div>`).join('')||'<p>No requests yet.</p>');
+ dashboardShell('Customer dashboard',body);
+ }catch(e){toast(e.message)}
+}
+async function doctorDashboard(){
+ try{
+ const {data,error}=await db.from('appointments').select('*').eq('doctor_id',currentUser.id).order('created_at',{ascending:false});if(error)throw error;
+ const body=(data||[]).map(a=>`<div class="result"><b>Request ${esc(a.id.slice(0,8))}</b><p>Customer ID: ${esc(a.patient_id)}<br>Reason: ${esc(a.reason)}<br>Status: ${esc(a.status)}</p><select id="status-${esc(a.id)}"><option ${a.status==='requested'?'selected':''}>requested</option><option ${a.status==='accepted'?'selected':''}>accepted</option><option ${a.status==='completed'?'selected':''}>completed</option><option ${a.status==='cancelled'?'selected':''}>cancelled</option></select> <button data-status="${esc(a.id)}">Update status</button> <button class="alt" data-openappt="${esc(a.id)}">Messages</button></div>`).join('')||'<p>No assigned demo requests.</p>';
+ dashboardShell('Doctor dashboard',body);
+ }catch(e){toast(e.message)}
+}
+async function ownerDashboard(){
+ try{
+ const [pr,ar]=await Promise.all([db.from('profiles').select('id,full_name,role,created_at').order('created_at',{ascending:false}),db.from('appointments').select('*').order('created_at',{ascending:false})]);
+ if(pr.error)throw pr.error;if(ar.error)throw ar.error;
+ const doctors=(pr.data||[]).filter(p=>p.role==='doctor');
+ let body='<h3>Demo accounts</h3>'+((pr.data||[]).map(p=>`<div class="result">${esc(p.full_name||'Unnamed')} · ${esc(p.role)}<p class="muted">${esc(p.id)}</p></div>`).join('')||'<p>No profiles found.</p>');
+ body+='<h3>Appointment requests</h3>'+((ar.data||[]).map(a=>`<div class="result"><b>${esc(a.id.slice(0,8))}</b><p>Customer: ${esc(a.patient_id)}<br>Assigned doctor: ${esc(a.doctor_id||'Not assigned')}<br>Reason: ${esc(a.reason)}<br>Status: ${esc(a.status)}</p><select id="doctor-${esc(a.id)}"><option value="">Unassigned</option>${doctors.map(d=>`<option value="${esc(d.id)}" ${a.doctor_id===d.id?'selected':''}>${esc(d.full_name||d.id)}</option>`).join('')}</select> <button data-assign="${esc(a.id)}">Assign doctor</button> <button class="alt" data-openappt="${esc(a.id)}">Open messages</button></div>`).join('')||'<p>No requests yet.</p>');
+ dashboardShell('Owner dashboard',body);
+ }catch(e){toast(e.message)}
+}
+function appointmentForm(){
+ if(!currentUser){authForm();return}
+ open('Request demo consultation',`<p class="muted">This creates a fictional demo request only. Do not include real medical details.</p><div class="field"><label>Reason (non-sensitive demo text)</label><textarea id="apptReason" placeholder="Example: General demo consultation request"></textarea></div><button data-act="saveappointment">Submit request</button>`);
+}
+async function saveAppointment(){
+ const reason=$('#apptReason')?.value.trim();if(!reason){toast('Enter a short demo reason.');return}
+ try{const {error}=await db.from('appointments').insert({patient_id:currentUser.id,doctor_id:null,reason,status:'requested'});if(error)throw error;toast('Demo request saved.');customerDashboard()}catch(e){toast(e.message)}
+}
+async function assignDoctor(id){
+ const doctorId=$('#doctor-'+id)?.value||null;
+ try{const {error}=await db.from('appointments').update({doctor_id:doctorId}).eq('id',id);if(error)throw error;toast('Doctor assignment updated.');ownerDashboard()}catch(e){toast(e.message)}
+}
+async function updateStatus(id){
+ const status=$('#status-'+id)?.value;
+ try{const {error}=await db.from('appointments').update({status}).eq('id',id);if(error)throw error;toast('Status updated.');doctorDashboard()}catch(e){toast(e.message)}
+}
+async function openMessages(id){
+ currentAppointment=id;
+ try{
+ const {data,error}=await db.from('messages').select('*').eq('appointment_id',id).order('created_at');if(error)throw error;
+ const messages=(data||[]).map(m=>`<div class="result"><small>${esc(m.sender_id===currentUser.id?'You':'Demo participant')} · ${esc(m.created_at)}</small><p>${esc(m.message)}</p></div>`).join('')||'<p>No messages yet.</p>';
+ open('Demo messages',`<p class="muted">Messages are stored in the demo database. Do not share personal or medical information.</p><div style="max-height:260px;overflow:auto">${messages}</div><div class="field"><label>Message</label><textarea id="messageText" placeholder="Write a demo message"></textarea></div><button data-act="sendmessage">Send</button>`);
+ }catch(e){toast(e.message)}
+}
+async function sendMessage(){
+ const message=$('#messageText')?.value.trim();if(!message||!currentAppointment)return;
+ try{const {error}=await db.from('messages').insert({appointment_id:currentAppointment,sender_id:currentUser.id,message});if(error)throw error;openMessages(currentAppointment)}catch(e){toast(e.message)}
+}
+function form(kind){
+ let title={question:'Your enquiry',feedback:'Send feedback',reports:'Tests & medical reports'}[kind],html='';
+ if(kind==='question'||kind==='feedback')html='<p class="muted">Demo form only. Do not enter private medical information.</p><div class="field"><label>Name</label><input placeholder="Demo name"></div><div class="field"><label>Email</label><input type="email" placeholder="Demo email"></div><div class="field"><label>Message</label><textarea placeholder="General demo message"></textarea></div><button data-act="demo">Submit</button>';
+ if(kind==='reports')html='<p>Select a report for local preview only. It is not uploaded.</p><div class="field"><label>Report file</label><input id="reportFile" type="file" accept=".pdf,image/*"></div><button data-act="preview">Preview selected file</button>';
+ open(title,html);
+}
+function start(){chosen=[];description='';duration='Today';step(1)}
+function step(n){let h='<div class="progress"><i style="width:'+n*33.33+'%"></i></div>';
+ if(n===1)h+='<p>Type symptoms in the language you are comfortable with, or choose quick suggestions.</p><div class="field"><label>Your symptoms</label><textarea id="description" placeholder="Describe how you feel…">'+esc(description)+'</textarea></div><div class="chips">'+common.map(s=>'<button class="chip '+(chosen.includes(s)?'on':'')+'" data-sym="'+s+'">'+s+'</button>').join('')+'</div><button data-act="next">Continue →</button>';
+ if(n===2)h+='<p>How long have you been affected?</p><div class="chips">'+['Today','1–3 days','4–7 days','1–2 weeks','More than 2 weeks','Comes and goes'].map(s=>'<button class="chip '+(duration===s?'on':'')+'" data-duration="'+s+'">'+s+'</button>').join('')+'</div><p class="muted">This prototype does not upload files or save symptom entries.</p><button class="ghost" data-act="back">Back</button> <button data-act="results">Review matches →</button>';
+ if(n===3){let t=(description+' '+chosen.join(' ')).toLowerCase(),found=rules.map(([name,terms])=>({name,score:Math.round(terms.filter(x=>t.includes(x)).length/terms.length*100)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4),urgent=['severe chest pain','difficulty breathing','cannot breathe','fainting','unconscious','sudden weakness','severe bleeding','seizure'].some(x=>t.includes(x));h+='<p>Educational comparison from a small demonstration rule set:</p>';if(urgent)h+='<div class="result"><b>Urgent safety notice</b><br>Seek urgent medical help now. Do not wait for an online result.</div>';h+='<div class="result"><b>Your summary</b><p>'+esc(description||chosen.join(', '))+'</p>Duration: '+esc(duration)+'</div>';h+=found.length?found.map(x=>'<div class="result"><b>'+esc(x.name)+'</b><p class="muted">'+x.score+'% criteria overlap — not a probability or diagnosis.</p></div>').join(''):'<div class="result">No reliable match in this limited demo. Please consult a clinician.</div>';h+='<div class="notice">This is not a diagnosis and must not guide medication or treatment decisions.</div><button data-act="doctor">Request demo consultation</button> <button class="alt" data-act="ask">Send enquiry</button><p><button class="ghost" data-act="back">Edit answers</button></p>'}
+ open('Guided symptom check',h)}
+function drawTopics(list){$('#topics').innerHTML=list.map(s=>'<span>'+esc(s)+'</span>').join('')||'No topics found'}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act],[data-sym],[data-duration],[data-openappt],[data-assign],[data-status]');if(!b)return;
+ if(b.dataset.sym){let s=b.dataset.sym;chosen=chosen.includes(s)?chosen.filter(x=>x!==s):[...chosen,s];step(1);return}
+ if(b.dataset.duration){duration=b.dataset.duration;step(2);return}
+ if(b.dataset.openappt){openMessages(b.dataset.openappt);return}
+ if(b.dataset.assign){assignDoctor(b.dataset.assign);return}
+ if(b.dataset.status){updateStatus(b.dataset.status);return}
+ const a=b.dataset.act;
+ if(a==='login')authForm();
+ else if(a==='showsignup')authForm('signup');
+ else if(a==='showlogin')authForm('login');
+ else if(a==='signin')authSubmit(false);
+ else if(a==='signup')authSubmit(true);
+ else if(a==='logout'){await db.auth.signOut();currentUser=null;currentProfile=null;renderAccount();close();toast('Logged out.')}
+ else if(a==='dashboard')dashboard();
+ else if(a==='newappointment')appointmentForm();
+ else if(a==='saveappointment')saveAppointment();
+ else if(a==='sendmessage')sendMessage();
+ else if(a==='appointment')appointmentForm();
+ else if(a==='question'||a==='feedback'||a==='reports')form(a);
+ else if(a==='check')start();
+ else if(a==='close')close();
+ else if(a==='next'){description=$('#description').value.trim();if(!description&&!chosen.length){toast('Enter or select at least one symptom.');return}step(2)}
+ else if(a==='back')step(1);
+ else if(a==='results')step(3);
+ else if(a==='doctor')appointmentForm();
+ else if(a==='ask')form('question');
+ else if(a==='demo'){toast('This form is a demonstration only.');close()}
+ else if(a==='preview'){let f=$('#reportFile').files[0];toast(f?'Selected '+f.name:'Choose a file first.')}
+});
+$('#topicSearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();drawTopics(library.filter(s=>s.toLowerCase().includes(q)))});
+$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))close()});
+drawTopics(library);
+if(db){db.auth.onAuthStateChange((_event,_session)=>{loadSession().catch(e=>toast(e.message))});loadSession().catch(e=>toast(e.message))}
+
+</script></body></html>
